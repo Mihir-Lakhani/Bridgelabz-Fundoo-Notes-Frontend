@@ -34,6 +34,7 @@ export default function DashboardPage({ onAuthError }) {
     }).finally(() => setLoading(false))
   }, [onAuthError])
 
+  // Load or refresh data while this page is open.
   useEffect(() => {
     // Refresh notes while this screen is open.
     const timer = window.setInterval(() => {
@@ -76,6 +77,7 @@ export default function DashboardPage({ onAuthError }) {
   async function removeLabel(noteId, name) {
     const label = labels.find((item) => item.name === name)
     if (!label) return
+    // Run this request and show an error if it fails.
     try { await removeLabelFromNote(noteId, label.id); await load() }
     catch (problem) { setError(problem.message) }
   }
@@ -101,6 +103,7 @@ export default function DashboardPage({ onAuthError }) {
 
   const visibleNotes = notes.filter((note) => !note.archived)
 
+  // Show the page using the current state.
   return (
     <section className="page">
       <div className="page-heading"><div><p className="eyebrow">YOUR WORKSPACE</p><h1>Your notes</h1><p className="muted">Capture ideas and keep moving.</p></div><span className="count-pill">{visibleNotes.length} notes</span></div>

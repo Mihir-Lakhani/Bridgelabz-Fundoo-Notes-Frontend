@@ -35,6 +35,7 @@ export default function AuthPage({ mode, onLogin }) {
     finally { setBusy(false) }
   }
 
+  // Show the page using the current state.
   return (
     <main className="auth-screen">
       <div className="auth-side"><div className="brand-mark">F</div><p className="eyebrow">FUNDOO NOTES</p><h1>Make room for<br />what matters.</h1><p>Write it down. Find it later. Keep moving.</p></div>

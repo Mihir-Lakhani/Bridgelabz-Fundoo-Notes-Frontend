@@ -23,6 +23,7 @@ export default function CollectionPage({ kind, onAuthError }) {
     } finally { setLoading(false) }
   }
 
+  // Load or refresh data while this page is open.
   useEffect(() => {
     // Send this request with its method and body.
     const request = isTrash ? getTrash() : getNotes()
@@ -33,6 +34,7 @@ export default function CollectionPage({ kind, onAuthError }) {
 
   async function act(note, action) {
     if (action === 'delete' && !window.confirm('Delete this note permanently?')) return
+    // Run this request and show an error if it fails.
     try {
       if (action === 'delete') await deleteForever(note.id)
       else if (action === 'restore') await setNoteState(note.id, 'trash', false)
@@ -41,6 +43,7 @@ export default function CollectionPage({ kind, onAuthError }) {
     } catch (problem) { setError(problem.message) }
   }
 
+  // Show the page using the current state.
   return (
     <section className="page">
       <p className="eyebrow">YOUR WORKSPACE</p><h1>{isTrash ? 'Trash' : 'Archive'}</h1>

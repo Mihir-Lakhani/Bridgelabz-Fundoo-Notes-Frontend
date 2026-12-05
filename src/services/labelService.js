@@ -4,6 +4,7 @@
  */
 import { api } from './api'
 
+// Send label requests through the shared API helper.
 export const getLabels = () => api('/api/labels')
 export const createLabel = (name) => api('/api/labels', { method: 'POST', body: JSON.stringify({ name }) })
 export const deleteLabel = (id) => api(`/api/labels/${id}`, { method: 'DELETE' })

@@ -4,6 +4,7 @@
  */
 import { useState } from 'react'
 
+// Show this part of a note in the app.
 export default function NoteEditor({ note, onSave, onCancel }) {
   const [title, setTitle] = useState(note?.title || '')
   const [description, setDescription] = useState(note?.description || '')
@@ -12,6 +13,7 @@ export default function NoteEditor({ note, onSave, onCancel }) {
   async function submit(event) {
     event.preventDefault()
     setBusy(true)
+    // Run this request and show an error if it fails.
     try {
       const saved = await onSave(note?.id, { title: title.trim(), description })
       if (saved && !note) { setTitle(''); setDescription('') }

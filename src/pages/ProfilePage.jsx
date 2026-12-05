@@ -12,6 +12,7 @@ export default function ProfilePage({ onAuthError }) {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
+  // Load or refresh data while this page is open.
   useEffect(() => {
     getProfile().then((user) => { setProfile(user); setName(user.name) })
       .catch((problem) => { if (problem.status === 401) onAuthError(); setError(problem.message) })

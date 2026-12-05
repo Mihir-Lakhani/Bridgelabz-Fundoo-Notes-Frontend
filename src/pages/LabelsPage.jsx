@@ -13,6 +13,7 @@ export default function LabelsPage({ onAuthError }) {
   const [name, setName] = useState('')
   const [error, setError] = useState('')
 
+  // Load or refresh data while this page is open.
   useEffect(() => {
     getLabels().then(setLabels).catch((problem) => {
       if (problem.status === 401) onAuthError()

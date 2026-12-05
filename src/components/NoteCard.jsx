@@ -4,6 +4,7 @@
  */
 import { useState } from 'react'
 
+// Show this part of a note in the app.
 export default function NoteCard({ note, labels = [], onEdit, onTrash, onPin, onArchive, onAddLabel, onRemoveLabel, onReminder, onClearReminder }) {
   const [date, setDate] = useState('')
 
@@ -15,6 +16,7 @@ export default function NoteCard({ note, labels = [], onEdit, onTrash, onPin, on
     setDate('')
   }
 
+  // Show the page using the current state.
   return (
     <article className="note-card">
       <div className="card-head"><h3>{note.title}</h3>{note.pinned && <span className="mini-tag">Pinned</span>}</div>

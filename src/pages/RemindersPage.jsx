@@ -10,6 +10,7 @@ export default function RemindersPage({ onAuthError }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
+  // Load or refresh data while this page is open.
   useEffect(() => {
     // Reload the data after a change.
     function refresh() {
