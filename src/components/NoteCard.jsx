@@ -1,3 +1,7 @@
+/*
+ * Contains the note card frontend code.
+ * Pages reuse this component when they need it.
+ */
 import { useState } from 'react'
 
 export default function NoteCard({ note, labels = [], onEdit, onTrash, onPin, onArchive, onAddLabel, onRemoveLabel, onReminder, onClearReminder }) {

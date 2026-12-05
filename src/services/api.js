@@ -1,3 +1,7 @@
+/*
+ * Sends api requests to the backend.
+ * The shared API helper sends these HTTP requests.
+ */
 const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 export function getToken() { return localStorage.getItem('fundoo_token') }
@@ -10,6 +14,7 @@ export async function api(path, options = {}) {
   if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json'
   if (getToken()) headers.Authorization = `Bearer ${getToken()}`
 
+  // Send the request with the current login token.
   const response = await fetch(`${baseUrl}${path}`, { ...requestOptions, headers })
   if (!response.ok) {
     let message = `Request failed (${response.status})`
@@ -20,6 +25,7 @@ export async function api(path, options = {}) {
     throw error
   }
   if (responseType === 'blob') return response.blob()
+  // Read JSON only when the response has content.
   const body = await response.text()
   return body ? JSON.parse(body) : null
 }

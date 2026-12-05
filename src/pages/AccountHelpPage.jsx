@@ -1,3 +1,7 @@
+/*
+ * Shows the account help screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { forgotPassword, resendVerification, resetPassword, verifyEmail } from '../services/authService'
@@ -13,6 +17,7 @@ export default function AccountHelpPage({ mode }) {
   const [message, setMessage] = useState(searchParams.has('sent') ? 'Account created. Check your inbox for a verification link before logging in.' : '')
   const [verified, setVerified] = useState(false)
   const [busy, setBusy] = useState(false)
+  // Show the correct heading for this screen.
   const title = mode === 'verify' ? 'Verify your email' : mode === 'forgot' ? 'Forgot password' : 'Reset password'
 
   useEffect(() => {
@@ -26,6 +31,7 @@ export default function AccountHelpPage({ mode }) {
       .finally(() => setBusy(false))
   }, [mode, linkToken])
 
+  // Ask the backend for another verification email.
   async function resend(event) {
     event.preventDefault()
     setBusy(true)
@@ -38,6 +44,7 @@ export default function AccountHelpPage({ mode }) {
     finally { setBusy(false) }
   }
 
+  // Send the form values and show any error.
   async function submit(event) {
     event.preventDefault()
     setBusy(true)

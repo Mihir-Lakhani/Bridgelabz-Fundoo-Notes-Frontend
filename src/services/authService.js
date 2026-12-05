@@ -1,3 +1,7 @@
+/*
+ * Sends auth requests to the backend.
+ * The shared API helper sends these HTTP requests.
+ */
 import { api } from './api'
 
 export function registerUser(data) {
@@ -8,6 +12,7 @@ export function loginUser(data) {
   return api('/api/auth/login', { method: 'POST', body: JSON.stringify(data) })
 }
 
+// Load the signed-in user's profile.
 export const getProfile = () => api('/api/users/me')
 export const updateProfile = (name) => api('/api/users/me', { method: 'PUT', body: JSON.stringify({ name }) })
 export const verifyEmail = (token) => api('/api/auth/verify', { method: 'POST', body: JSON.stringify({ token }) })

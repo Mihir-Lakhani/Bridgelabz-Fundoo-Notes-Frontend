@@ -1,3 +1,7 @@
+/*
+ * Shows the collection screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useEffect, useState } from 'react'
 import { deleteForever, getNotes, getTrash, setNoteState } from '../services/noteService'
 
@@ -7,6 +11,7 @@ export default function CollectionPage({ kind, onAuthError }) {
   const [loading, setLoading] = useState(true)
   const isTrash = kind === 'trash'
 
+  // Load the latest data for this screen.
   async function load() {
     try {
       const items = isTrash ? await getTrash() : (await getNotes()).filter((note) => note.archived)
@@ -19,6 +24,7 @@ export default function CollectionPage({ kind, onAuthError }) {
   }
 
   useEffect(() => {
+    // Send this request with its method and body.
     const request = isTrash ? getTrash() : getNotes()
     request.then((items) => setNotes(isTrash ? items : items.filter((note) => note.archived)))
       .catch((problem) => { if (problem.status === 401) onAuthError(); setError(problem.message) })

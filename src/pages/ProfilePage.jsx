@@ -1,3 +1,7 @@
+/*
+ * Shows the profile screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { getProfile, updateProfile } from '../services/authService'
@@ -13,6 +17,7 @@ export default function ProfilePage({ onAuthError }) {
       .catch((problem) => { if (problem.status === 401) onAuthError(); setError(problem.message) })
   }, [onAuthError])
 
+  // Save the change and refresh the list.
   async function save(event) {
     event.preventDefault()
     try {

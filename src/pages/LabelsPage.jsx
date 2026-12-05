@@ -1,3 +1,7 @@
+/*
+ * Shows the labels screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useEffect, useState } from 'react'
 import { createLabel, deleteLabel, getLabels } from '../services/labelService'
 import { api } from '../services/api'
@@ -16,6 +20,7 @@ export default function LabelsPage({ onAuthError }) {
     })
   }, [onAuthError])
 
+  // Add the new item and reload the list.
   async function add(event) {
     event.preventDefault()
     try { await createLabel(name.trim()); setName(''); setLabels(await getLabels()); setError('') }
@@ -27,6 +32,7 @@ export default function LabelsPage({ onAuthError }) {
     catch (problem) { setError(problem.message) }
   }
 
+  // Display the selected item.
   async function show(nameToShow) {
     try { setSelected(nameToShow); setNotes(await api(`/api/notes?label=${encodeURIComponent(nameToShow)}`)); setError('') }
     catch (problem) { setError(problem.message) }

@@ -1,3 +1,7 @@
+/*
+ * Contains the app shell frontend code.
+ * Pages reuse this component when they need it.
+ */
 import { Link, NavLink } from 'react-router'
 
 const links = [
@@ -10,6 +14,7 @@ const links = [
   ['Profile', '/profile'],
 ]
 
+// Show navigation around the signed-in pages.
 export default function AppShell({ children, onLogout }) {
   return (
     <div className="app-shell">

@@ -1,3 +1,7 @@
+/*
+ * Styles the app parts of the Fundoo Notes frontend.
+ * Styles are grouped by the part of the screen they affect.
+ */
 :root { --ink: #242936; --muted: #697386; --gold: #e9ad33; --line: #e8e7e3; --paper: #fff; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 11px 16px; background: var(--gold); color: #392803; font-weight: 700; }
 .button:hover { background: #dba027; }

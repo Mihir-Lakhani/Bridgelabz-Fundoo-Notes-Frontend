@@ -1,3 +1,7 @@
+/*
+ * Sends label requests to the backend.
+ * The shared API helper sends these HTTP requests.
+ */
 import { api } from './api'
 
 export const getLabels = () => api('/api/labels')

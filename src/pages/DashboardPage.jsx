@@ -1,3 +1,7 @@
+/*
+ * Shows the dashboard screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useEffect, useState } from 'react'
 import NoteCard from '../components/NoteCard'
 import NoteEditor from '../components/NoteEditor'
@@ -13,6 +17,7 @@ export default function DashboardPage({ onAuthError }) {
   const [search, setSearch] = useState('')
   const [activeSearch, setActiveSearch] = useState('')
 
+  // Load the latest data for this screen.
   async function load() {
     try { setNotes(await getNotes(activeSearch)); setError('') }
     catch (problem) { if (problem.status === 401) onAuthError(); setError(problem.message) }
@@ -30,6 +35,7 @@ export default function DashboardPage({ onAuthError }) {
   }, [onAuthError])
 
   useEffect(() => {
+    // Refresh notes while this screen is open.
     const timer = window.setInterval(() => {
       getNotes(activeSearch).then((items) => { setNotes(items); setError('') }).catch((problem) => {
         if (problem.status === 401) onAuthError()
@@ -39,6 +45,7 @@ export default function DashboardPage({ onAuthError }) {
     return () => window.clearInterval(timer)
   }, [activeSearch, onAuthError])
 
+  // Save the change and refresh the list.
   async function save(id, data) {
     try {
       if (id) await updateNote(id, data)
@@ -49,6 +56,7 @@ export default function DashboardPage({ onAuthError }) {
     } catch (problem) { setError(problem.message); return false }
   }
 
+  // Remove the item and refresh the list.
   async function remove(id) {
     try { await trashNote(id); await load() }
     catch (problem) { setError(problem.message) }
@@ -59,6 +67,7 @@ export default function DashboardPage({ onAuthError }) {
     catch (problem) { setError(problem.message) }
   }
 
+  // Add the chosen label to this note.
   async function addLabel(noteId, labelId) {
     try { await addLabelToNote(noteId, labelId); await load() }
     catch (problem) { setError(problem.message) }
@@ -71,6 +80,7 @@ export default function DashboardPage({ onAuthError }) {
     catch (problem) { setError(problem.message) }
   }
 
+  // Update the reminder and reload the notes.
   async function changeReminder(id, value) {
     try { await setReminder(id, value); await load() }
     catch (problem) { setError(problem.message) }
@@ -81,6 +91,7 @@ export default function DashboardPage({ onAuthError }) {
     catch (problem) { setError(problem.message) }
   }
 
+  // Search the notes using the entered text.
   async function submitSearch(event) {
     event.preventDefault()
     setActiveSearch(search.trim())

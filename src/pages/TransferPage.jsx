@@ -1,3 +1,7 @@
+/*
+ * Shows the transfer screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useState } from 'react'
 import { exportNotes, importNotes } from '../services/noteService'
 
@@ -7,6 +11,7 @@ export default function TransferPage({ onAuthError }) {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
+  // Send the selected CSV file for import.
   async function upload(event) {
     event.preventDefault()
     setBusy(true)
@@ -18,6 +23,7 @@ export default function TransferPage({ onAuthError }) {
     finally { setBusy(false) }
   }
 
+  // Start a download for the exported file.
   async function download() {
     setBusy(true)
     try {

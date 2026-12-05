@@ -1,3 +1,7 @@
+/*
+ * Shows the auth screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { loginUser, registerUser } from '../services/authService'
@@ -10,6 +14,7 @@ export default function AuthPage({ mode, onLogin }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
+  // Save the changed value and refresh the screen.
   function change(event) { setForm({ ...form, [event.target.name]: event.target.value }) }
 
   async function submit(event) {

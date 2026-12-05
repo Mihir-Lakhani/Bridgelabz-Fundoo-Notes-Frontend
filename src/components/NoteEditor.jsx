@@ -1,3 +1,7 @@
+/*
+ * Contains the note editor frontend code.
+ * Pages reuse this component when they need it.
+ */
 import { useState } from 'react'
 
 export default function NoteEditor({ note, onSave, onCancel }) {

@@ -1,3 +1,7 @@
+/*
+ * Contains the app frontend code.
+ * This connects the frontend screens and shared code.
+ */
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import AppShell from './components/AppShell'
@@ -12,6 +16,7 @@ import TransferPage from './pages/TransferPage'
 import { clearToken, getToken } from './services/api'
 import './App.css'
 
+// Show the right page for the current URL.
 function App() {
   const [token, setToken] = useState(getToken)
   const logout = () => { clearToken(); setToken(null) }

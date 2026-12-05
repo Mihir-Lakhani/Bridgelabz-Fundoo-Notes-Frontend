@@ -1,3 +1,7 @@
+/*
+ * Shows the reminders screen.
+ * The page loads its data and shows the available actions.
+ */
 import { useEffect, useState } from 'react'
 import { clearReminder, getNotes } from '../services/noteService'
 
@@ -7,6 +11,7 @@ export default function RemindersPage({ onAuthError }) {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    // Reload the data after a change.
     function refresh() {
       getNotes().then((items) => { setNotes(items); setError('') }).catch((problem) => {
         if (problem.status === 401) onAuthError()
@@ -14,6 +19,7 @@ export default function RemindersPage({ onAuthError }) {
       }).finally(() => setLoading(false))
     }
     refresh()
+    // Refresh notes while this screen is open.
     const timer = window.setInterval(refresh, 30000)
     return () => window.clearInterval(timer)
   }, [onAuthError])
@@ -26,6 +32,7 @@ export default function RemindersPage({ onAuthError }) {
     } catch (problem) { setError(problem.message) }
   }
 
+  // Show notes that still have reminders.
   const reminders = notes.filter((note) => note.reminderAt && !note.trashed)
     .sort((a, b) => new Date(a.reminderAt) - new Date(b.reminderAt))
 
